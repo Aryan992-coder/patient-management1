@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Management</title>
+</head>
+<body>
+<h1>Patient Management System</h1>
+<p>This is a test page. If you see this, Thymeleaf is working!</p>
+<a href="/ui/patients/new">Add New Patient</a>
+
+<h2>Patients List</h2>
+<div th:if="${patients != null and !patients.empty}">
+    <table border="1">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="patient : ${patients}">
+            <td th:text="${patient.id}"></td>
+            <td th:text="${patient.firstName + ' ' + patient.lastName}"></td>
+            <td th:text="${patient.email}"></td>
+            <td th:text="${patient.phoneNumber}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<div th:if="${patients == null or patients.empty}">
+    <p>No patients found. Add your first patient!</p>
+</div>
+</body>
+</html>
